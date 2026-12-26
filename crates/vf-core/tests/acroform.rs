@@ -52,10 +52,10 @@ fn literal(bytes: &[u8]) -> Object {
 /// A Display box as a PDF `/Rect`.
 fn pdf_rect([left, top, right, bottom]: [f64; 4]) -> Object {
     vec![
-        Object::Real(left as f32),
-        Object::Real((PAGE_HEIGHT - bottom) as f32),
-        Object::Real(right as f32),
-        Object::Real((PAGE_HEIGHT - top) as f32),
+        Object::Real(left),
+        Object::Real(PAGE_HEIGHT - bottom),
+        Object::Real(right),
+        Object::Real(PAGE_HEIGHT - top),
     ]
     .into()
 }
@@ -1180,9 +1180,10 @@ fn rotated_page(runs: &[Run], upright: bool) -> Document {
                 if op.operator != "Td" {
                     return op;
                 }
-                let [x, y] = [0, 1].map(|i| op.operands[i].as_float().expect("Td operand"));
+                let [x, y] =
+                    [0, 1].map(|i| f64::from(op.operands[i].as_float().expect("Td operand")));
                 // Display (dx, dy) of a /Rotate 90 page is sheet (dy, dx).
-                let matrix = [0.0, 1.0, -1.0, 0.0, PAGE_HEIGHT as f32 - y, x];
+                let matrix = [0.0, 1.0, -1.0, 0.0, PAGE_HEIGHT - y, x];
                 Operation::new("Tm", matrix.iter().map(|v| Object::Real(*v)).collect())
             })
             .collect();
@@ -1204,7 +1205,7 @@ fn rotated_text_field(name: &str, value: &str) -> Dictionary {
         "Rect",
         [top, left, bottom, right]
             .iter()
-            .map(|v| Object::Real(*v as f32))
+            .map(|v| Object::Real(*v))
             .collect::<Vec<_>>(),
     );
     dict

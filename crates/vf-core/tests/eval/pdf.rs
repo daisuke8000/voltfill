@@ -131,13 +131,10 @@ pub fn build(runs: &[Run]) -> Vec<u8> {
                 .collect();
             operations.extend([
                 Operation::new("BT", vec![]),
-                Operation::new("Tf", vec!["F1".into(), Object::Real(run.size as f32)]),
+                Operation::new("Tf", vec!["F1".into(), Object::Real(run.size)]),
                 Operation::new(
                     "Td",
-                    vec![
-                        Object::Real(run.left() as f32),
-                        Object::Real((PAGE_HEIGHT - run.y) as f32),
-                    ],
+                    vec![Object::Real(run.left()), Object::Real(PAGE_HEIGHT - run.y)],
                 ),
                 Operation::new("Tj", vec![Object::String(code, StringFormat::Hexadecimal)]),
                 Operation::new("ET", vec![]),
@@ -149,7 +146,7 @@ pub fn build(runs: &[Run]) -> Vec<u8> {
         let content_id = doc.add_object(Stream::new(dictionary! {}, content));
         let page_id = doc.add_object(dictionary! {
             "Type" => "Page", "Parent" => pages_id, "Contents" => content_id,
-            "MediaBox" => vec![0.into(), 0.into(), Object::Real(PAGE_WIDTH as f32), Object::Real(PAGE_HEIGHT as f32)],
+            "MediaBox" => vec![0.into(), 0.into(), Object::Real(PAGE_WIDTH), Object::Real(PAGE_HEIGHT)],
             "Resources" => dictionary! {"Font" => dictionary! {"F1" => font_id}},
         });
         kids.push(Object::Reference(page_id));
