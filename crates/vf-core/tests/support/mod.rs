@@ -160,7 +160,7 @@ pub fn pdf_with_runs(runs: &[Run<'_>]) -> Vec<u8> {
                 "Tm",
                 [a, b, c, d, x, y]
                     .iter()
-                    .map(|&v| Object::Real(v as f32))
+                    .map(|&v| Object::Real(v))
                     .collect(),
             ),
             Operation::new("Tj", vec![Object::String(bytes, StringFormat::Hexadecimal)]),

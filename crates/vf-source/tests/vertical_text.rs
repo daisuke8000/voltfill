@@ -66,7 +66,7 @@ fn operations(runs: &[Run]) -> Vec<Operation> {
         ));
         operations.push(Operation::new(
             "Tm",
-            run.matrix.iter().map(|&v| Object::Real(v as f32)).collect(),
+            run.matrix.iter().map(|&v| Object::Real(v)).collect(),
         ));
         operations.push(Operation::new("Tj", vec![run.text.clone()]));
         operations.push(Operation::new("ET", vec![]));

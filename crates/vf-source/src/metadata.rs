@@ -131,7 +131,7 @@ fn ancestors(doc: &Document, page: ObjectId) -> Result<Vec<(ObjectId, &Dictionar
 fn number(doc: &Document, raw: &Object, refs: &mut Vec<ObjectId>) -> Result<f64, Fault> {
     let value = match deref(doc, raw, refs)? {
         Object::Integer(n) => *n as f64,
-        Object::Real(n) => f64::from(*n),
+        Object::Real(n) => *n,
         _ => return Err(Fault::InvalidNumber),
     };
     if value.is_finite() {

@@ -531,7 +531,7 @@ fn pdf_rect(doc: &Document, raw: &Object) -> Option<Rect> {
     };
     let number = |value: &Object| match resolve(doc, value)? {
         Object::Integer(n) => Some(*n as f64),
-        Object::Real(n) => Some(f64::from(*n)),
+        Object::Real(n) => Some(*n),
         _ => None,
     };
     let (x1, y1, x2, y2) = (number(x1)?, number(y1)?, number(x2)?, number(y2)?);
